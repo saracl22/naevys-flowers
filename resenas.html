@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Comentarios y reseñas | Naevy's Flowers</title><link rel="icon" type="image/png" href="img/logo.png"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/shop.css"></head>
+<body data-page="resenas" data-base="">
+  <div data-header></div>
+  <main class="page-main section"><div class="container">
+    <header class="section-header"><p class="eyebrow">Comentarios</p><h1 class="section-title">Opiniones de clientes</h1><p class="section-subtitle">Los ejemplos están claramente identificados como demostración. Los comentarios reales se guardan localmente.</p></header>
+    <div class="reviews-grid" id="reseñas-grid"></div>
+    <div class="form-card"><h3 class="form-title">Deja tu opinión</h3>
+      <form id="resena-form" novalidate>
+        <div class="form-field"><label for="rn">Nombre</label><input type="text" id="rn"></div>
+        <div class="form-field"><label>Calificación</label><div class="star-picker" data-resena-picker>★★★★★</div><input type="hidden" id="rc" value="0"></div>
+        <div class="form-field"><label for="rt">Comentario</label><textarea id="rt" rows="3" required></textarea></div>
+        <button class="btn btn-primary btn-sm" type="submit">Publicar</button>
+      </form>
+      <p class="form-status" id="resena-status" role="status"></p>
+    </div>
+  </div></main>
+  <div data-footer></div>
+  <script src="js/almacenamiento.js"></script><script src="js/productos.js"></script><script src="js/autenticacion.js"></script><script src="js/carrito.js"></script><script src="js/favoritos.js"></script><script src="js/calificaciones.js"></script><script src="js/pedidos.js"></script><script src="js/comentarios.js"></script><script src="js/tema.js"></script><script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      render();
+      var picker = document.querySelector('[data-resena-picker]');
+      var btns = Array.from(picker.querySelectorAll ? picker.querySelectorAll('span') : []);
+      picker.innerHTML = NF.app.stars(0);
+      var stars = picker.querySelectorAll('.star');
+      stars.forEach(function (s, i) { s.style.cursor = 'pointer'; s.addEventListener('mouseenter', function () { pinta(i + 1); }); s.addEventListener('mouseleave', function () { pinta(parseInt(document.querySelector('#rc').value, 10) || 0); }); s.addEventListener('click', function () { document.querySelector('#rc').value = i + 1; pinta(i + 1); }); });
+      function pinta(n) { stars.forEach(function (s, i) { s.classList.toggle('on', i < n); }); }
+      document.querySelector('#resena-form').addEventListener('submit', function (e) { e.preventDefault(); var r = NF.comentarios.publicar(document.querySelector('#rt').value, parseInt(document.querySelector('#rc').value, 10), document.querySelector('#rn').value.trim()); var st = document.querySelector('#resena-status'); st.className = 'form-status ' + (r.ok ? 'is-success' : 'is-error'); st.textContent = r.ok ? 'Comentario publicado.' : r.error; if (r.ok) { this.reset(); document.querySelector('#rc').value = '0'; pinta(0); render(); } });
+    });
+    function render() { document.querySelector('#reseñas-grid').innerHTML = NF.comentarios.lista().map(function (c) { return '<article class="review-card"><div class="review-head"><span class="review-user">' + NF.app.esc(c.nombre) + '</span><span class="review-date">' + new Date(c.fecha).toLocaleDateString('es-CO') + '</span></div><div class="rating">' + NF.app.stars(c.calificacion) + '</div><p>' + NF.app.esc(c.texto) + '</p>' + (c.demo ? '<span class="demo-flag">Ejemplo de demostración</span>' : '') + '</article>'; }).join(''); }
+  </script>
+</body>
+</html>

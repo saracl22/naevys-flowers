@@ -1,0 +1,8 @@
+config/config.php
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+!uploads/index.php
+.DS_Store
+Thumbs.db
+*.log

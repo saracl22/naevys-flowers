@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Pago simulado | Naevy's Flowers</title><link rel="icon" type="image/png" href="img/logo.png"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/shop.css"></head>
+<body data-page="checkout" data-base="">
+  <div data-header></div>
+  <main class="page-main section"><div class="container narrow">
+    <header class="section-header"><p class="eyebrow">Pago</p><h1 class="section-title">Finalizar compra</h1><p class="section-subtitle">Simulación. No se realizan cobros reales ni se solicitan datos bancarios.</p></header>
+    <div id="checkout-summary"></div>
+    <form id="checkout-form" class="form-card" novalidate>
+      <h3 class="form-title">Datos del cliente</h3>
+      <div class="form-field"><label for="nombre">Nombre completo <span class="req">*</span></label><input type="text" id="nombre" name="nombre" required></div>
+      <div class="form-field"><label for="correo">Correo electrónico</label><input type="email" id="correo" name="correo"></div>
+      <h3 class="form-title">Datos de entrega</h3>
+      <div class="form-field"><label for="direccion">Dirección <span class="req">*</span></label><input type="text" id="direccion" name="direccion" required></div>
+      <div class="form-field"><label for="telefono">Teléfono de contacto <span class="req">*</span></label><input type="tel" id="telefono" name="telefono" required></div>
+      <div class="form-field"><label for="indicaciones">Indicaciones adicionales</label><textarea id="indicaciones" name="indicaciones" rows="2"></textarea></div>
+      <h3 class="form-title">Método de pago</h3>
+      <div class="pay-methods">
+        <label class="pay-method"><input type="radio" name="metodo_pago" value="tarjeta_credito" checked> Tarjeta de crédito <small>(demostración, sin datos reales)</small></label>
+        <label class="pay-method"><input type="radio" name="metodo_pago" value="tarjeta_debito"> Tarjeta de débito <small>(demostración)</small></label>
+        <label class="pay-method"><input type="radio" name="metodo_pago" value="paypal"> PayPal <small>(simulación visual, no real)</small></label>
+      </div>
+      <p class="demo-flag">No ingreses datos bancarios reales. No se procesa ningún pago.</p>
+      <button class="btn btn-primary btn-block" type="submit">Confirmar compra (simulada)</button>
+      <p class="form-status" id="checkout-status" role="status" aria-live="polite"></p>
+    </form>
+  </div></main>
+  <div data-footer></div>
+  <script src="js/almacenamiento.js"></script><script src="js/productos.js"></script><script src="js/autenticacion.js"></script><script src="js/carrito.js"></script><script src="js/favoritos.js"></script><script src="js/calificaciones.js"></script><script src="js/pedidos.js"></script><script src="js/comentarios.js"></script><script src="js/tema.js"></script><script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', renderResumen);
+    function renderResumen() {
+      var lineas = NF.carrito.detalle(); var c = document.querySelector('#checkout-summary');
+      if (!lineas.length) { c.innerHTML = '<p class="empty">Tu carrito está vacío.</p><p><a class="btn btn-primary" href="catalogo.html">Ir al catálogo</a></p>'; document.querySelector('#checkout-form').style.display = 'none'; return; }
+      var html = '<div class="form-card"><h3 class="form-title">Resumen de productos</h3><ul class="checkout-summary">';
+      lineas.forEach(function (l) { html += '<li>' + (l.imagen ? '<img src="' + NF.app.esc(NF.app.url(l.imagen)) + '" alt="">' : '') + '<span>' + NF.app.esc(l.nombre) + '</span><span>×' + l.cantidad + '</span><span>' + NF.app.money(l.precioUnitario) + '</span><strong>' + NF.app.money(l.subtotal) + '</strong></li>'; });
+      html += '</ul><p>Subtotal: <strong>' + NF.app.money(NF.carrito.subtotal()) + '</strong></p><p class="cart-total">Total: <strong>' + NF.app.money(NF.carrito.total()) + '</strong></p></div>';
+      c.innerHTML = html;
+    }
+    document.querySelector('#checkout-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var lineas = NF.carrito.detalle(); var status = document.querySelector('#checkout-status');
+      if (!lineas.length) { status.className = 'form-status is-error'; status.textContent = 'Tu carrito está vacío.'; return; }
+      var nombre = document.querySelector('#nombre').value.trim(); var direccion = document.querySelector('#direccion').value.trim(); var telefono = document.querySelector('#telefono').value.trim();
+      if (!nombre || !direccion || !telefono) { status.className = 'form-status is-error'; status.textContent = 'Completa nombre, dirección y teléfono.'; return; }
+      var metodo = document.querySelector('input[name=metodo_pago]:checked').value;
+      var pedido = NF.pedidos.crear({ productos: lineas, subtotal: NF.carrito.subtotal(), total: NF.carrito.total(), cliente: nombre, correo: document.querySelector('#correo').value.trim(), direccion: direccion + (document.querySelector('#indicaciones').value.trim() ? ' · ' + document.querySelector('#indicaciones').value.trim() : ''), telefono: telefono, metodoPago: metodo });
+      NF.carrito.vaciar();
+      location.href = 'confirmacion.html?num=' + encodeURIComponent(pedido.numero);
+    });
+  </script>
+</body>
+</html>
