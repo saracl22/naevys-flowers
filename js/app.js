@@ -48,20 +48,21 @@ NF.app = (function () {
       <ul class="nav-list">
         <li><a class="nav-link" href="${url('index.html')}">Inicio</a></li>
         <li><a class="nav-link" href="${url('index.html#nosotros')}">Nosotros</a></li>
-        <li><a class="nav-link" href="${url('catalogo.html')}">Catálogo</a></li>
+        <li><a class="nav-link" href="${url('HTML/catalogo.html')}">Catálogo</a></li>
         <li><a class="nav-link" href="${url('index.html#galeria')}">Galería</a></li>
-        <li><a class="nav-link" href="${url('resenas.html')}">Comentarios y reseñas</a></li>
-        <li><a class="nav-link" href="${url('contacto.html')}">Contacto</a></li>
+        <li><a class="nav-link" href="${url('HTML/resenas.html')}">Comentarios y reseñas</a></li>
+        <li><a class="nav-link" href="${url('HTML/contacto.html')}">Contacto</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="icon-btn" href="${url('catalogo.html')}" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+        <a class="icon-btn" href="${url('HTML/catalogo.html')}" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
         
-        <a class="icon-btn" href="${url(u ? 'perfil.html' : 'login.html')}" aria-label="Mi perfil"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
-        <a class="icon-btn cart-btn" href="${url('carrito.html')}" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="cart-count" data-cart-count>0</span></a>
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-        ${u ? `<span class="user-name">${u.foto ? `<img class="user-avatar" src="${esc(u.foto)}" alt="">` : ''}${esc(u.nombre)}</span>` : ''}
+        <a class="icon-btn cart-btn" href="${url('HTML/carrito.html')}" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="cart-count" data-cart-count>0</span></a>
       </div>
-      <a class="btn btn-primary nav-cta" href="${url('catalogo.html')}">Realizar pedido</a>
+      <div class="header-end">
+        <a class="icon-btn profile-link" href="${url(u ? 'perfil.html' : 'login.html')}" aria-label="Mi cuenta" title="Mi cuenta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        ${u ? `<span class="user-name">${u.foto ? `<img class="user-avatar" src="${esc(u.foto)}" alt="">` : ''}${esc(u.nombre)}</span>` : ''}
+        <a class="btn btn-primary nav-cta" href="${url('HTML/catalogo.html')}">Realizar pedido</a>
+      </div>
     </nav>
   </div>
 </header>`;
@@ -80,10 +81,10 @@ NF.app = (function () {
     <nav class="footer-nav" aria-label="Enlaces rápidos"><h4 class="footer-title">Enlaces rápidos</h4><ul>
       <li><a href="${url('index.html')}">Inicio</a></li>
       <li><a href="${url('index.html#nosotros')}">Nosotros</a></li>
-      <li><a href="${url('catalogo.html')}">Catálogo</a></li>
-      <li><a href="${url('contacto.html')}">Contacto</a></li>
-      <li><a href="${url('carrito.html')}">Mi carrito</a></li>
-      <li><a href="${url('pedidos.html')}">Mis pedidos</a></li></ul></nav>
+      <li><a href="${url('HTML/catalogo.html')}">Catálogo</a></li>
+      <li><a href="${url('HTML/contacto.html')}">Contacto</a></li>
+      <li><a href="${url('HTML/carrito.html')}">Mi carrito</a></li>
+      <li><a href="${url('HTML/pedidos.html')}">Mis pedidos</a></li></ul></nav>
     <div class="footer-social"><h4 class="footer-title">Síguenos en nuestras redes</h4><ul class="social-list">
       <li><a class="social-link" data-red="whatsapp" href="${CONFIG_WA}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">${SVG_WHATSAPP}</a></li>
       <li><a class="social-link" data-red="tiktok" href="${CONFIG_TIKTOK}" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">${SVG_TIKTOK}</a></li>
@@ -153,7 +154,7 @@ NF.app = (function () {
     <div class="rating" data-stars-for="${esc(p.id)}">${stars(cal)}<small>tu calificación</small></div>
     <div class="star-picker" data-star-picker="${esc(p.id)}">${stars(0)}</div>
     <div class="product-actions">
-      <a class="btn btn-ghost btn-sm" href="${url('producto.html')}?id=${encodeURIComponent(p.id)}">Ver detalles</a>
+      <a class="btn btn-ghost btn-sm" href="${url('HTML/producto.html')}?id=${encodeURIComponent(p.id)}">Ver detalles</a>
       <button class="btn btn-primary btn-sm" type="button" data-add-cart="${esc(p.id)}" ${disp ? '' : 'disabled'}>Agregar al carrito</button>
     </div>
     ${p.demo ? '<span class="demo-flag">Demo</span>' : ''}
