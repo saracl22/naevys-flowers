@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 $user = current_user();
 
@@ -83,12 +83,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $pageTitle = 'Carrito';
 
 if (!$user) {
-    require __DIR__ . '/includes/header.php';
+    require __DIR__ . '/../includes/header.php';
     echo '<section class="section"><div class="container narrow"><header class="section-header"><h1 class="section-title">Carrito de compras</h1></header>';
     echo '<p class="empty">Necesitas registrarte o iniciar sesión para ver tu carrito.</p>';
     echo '<p><a class="btn btn-primary" href="login.php">Iniciar sesión</a> <a class="btn btn-secondary" href="registro.php">Registrarse</a> <a class="btn btn-ghost" href="catalogo.php">Continuar explorando</a></p>';
     echo '</div></section>';
-    require __DIR__ . '/includes/footer.php';
+    require __DIR__ . '/../includes/footer.php';
     exit;
 }
 
@@ -105,7 +105,7 @@ $subtotal = 0.0; $units = 0;
 foreach ($items as $it) { $subtotal += (float)$it['precio'] * (int)$it['cantidad']; $units += (int)$it['cantidad']; }
 $total = $subtotal;
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="section">
   <div class="container">
@@ -152,4 +152,4 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
   </div>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

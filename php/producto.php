@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 $id = (int)($_GET['id'] ?? 0);
 $pageTitle = 'Producto';
@@ -12,7 +12,7 @@ $stmt->bind_param('i', $id);
 $stmt->execute();
 $product = $stmt->get_result()->fetch_assoc();
 
-if (!$product) { http_response_code(404); require __DIR__ . '/includes/header.php'; echo '<section class="section"><div class="container"><h1>Producto no encontrado</h1><p><a href="catalogo.php">Volver al catálogo</a></p></div></section>'; require __DIR__ . '/includes/footer.php'; exit; }
+if (!$product) { http_response_code(404); require __DIR__ . '/../includes/header.php'; echo '<section class="section"><div class="container"><h1>Producto no encontrado</h1><p><a href="catalogo.php">Volver al catálogo</a></p></div></section>'; require __DIR__ . '/../includes/footer.php'; exit; }
 
 $pageTitle = $product['nombre'];
 $user = current_user();
@@ -51,7 +51,7 @@ $rStmt->bind_param('i', $id);
 $rStmt->execute();
 $resenas = $rStmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="section">
   <div class="container">
@@ -120,4 +120,4 @@ require __DIR__ . '/includes/header.php';
     </section>
   </div>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

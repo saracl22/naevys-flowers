@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 require_login('login.php');
 $user = current_user();
@@ -16,7 +16,7 @@ if (!$pedido) { http_response_code(404); exit('Pedido no encontrado.'); }
 
 $aprobado = in_array($pedido['estado_pago'], ['aprobado','simulado_aprobado'], true);
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="section">
   <div class="container narrow">
@@ -36,4 +36,4 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

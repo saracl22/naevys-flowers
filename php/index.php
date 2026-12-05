@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 $pageTitle = "Naevy's Flowers";
 
@@ -8,7 +8,7 @@ try {
     $featuredResenas = db()->query("SELECT r.*, u.nombre, u.apellido, u.foto_perfil FROM reseñas r JOIN usuarios u ON u.id_usuario=r.id_usuario WHERE r.estado_moderacion='publicada' ORDER BY r.calificacion DESC, r.fecha DESC LIMIT 6")->fetch_all(MYSQLI_ASSOC);
 } catch (Throwable $e) { $featuredResenas = []; }
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <section class="hero" id="hero" aria-labelledby="hero-title">
@@ -104,4 +104,4 @@ require __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

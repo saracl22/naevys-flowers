@@ -9,17 +9,6 @@
   </div></main>
   <div data-footer></div>
   <script src="../js/almacenamiento.js"></script><script src="../js/productos.js"></script><script src="../js/autenticacion.js"></script><script src="../js/carrito.js"></script><script src="../js/favoritos.js"></script><script src="../js/calificaciones.js"></script><script src="../js/pedidos.js"></script><script src="../js/comentarios.js"></script><script src="../js/tema.js"></script><script src="../js/app.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var u = NF.autenticacion.actual(); var c = document.querySelector('#perfil-content');
-      if (!u) { c.innerHTML = '<p class="empty">No has iniciado sesión.</p><p><a class="btn btn-primary" href="login.html">Iniciar sesión</a> <a class="btn btn-secondary" href="registro.html">Registrarse</a></p>'; return; }
-      c.innerHTML =
-        '<div class="form-card"><div class="profile-head">' + (u.foto ? '<img class="profile-photo" src="' + u.foto + '" alt="">' : '<div class="profile-photo placeholder">' + NF.app.esc((u.nombre||'?').charAt(0)) + '</div>') + '<div><h2>' + NF.app.esc(u.nombre) + ' ' + NF.app.esc(u.apellido) + '</h2><p>' + NF.app.esc(u.correo) + '</p><span class="demo-flag">Cuenta de demostración local</span></div></div>' +
-        '<form id="edit-perfil"><div class="form-field"><label for="nombre">Nombre</label><input type="text" id="nombre" value="' + NF.app.esc(u.nombre) + '"></div><div class="form-field"><label for="apellido">Apellido</label><input type="text" id="apellido" value="' + NF.app.esc(u.apellido) + '"></div><div class="form-field"><label for="correo">Correo</label><input type="email" id="correo" value="' + NF.app.esc(u.correo) + '"></div><div class="form-field"><label for="foto">Cambiar fotografía</label><input type="file" id="foto" accept="image/*"></div><button class="btn btn-primary btn-sm" type="submit">Guardar</button></form><p class="form-status" id="perfil-status"></p>' +
-        '<hr><p><a class="btn btn-ghost btn-sm" href="pedidos.html">Mis pedidos</a> <a class="btn btn-ghost btn-sm" href="favoritos.html">Favoritos</a> <button class="btn btn-secondary btn-sm" id="logout">Cerrar sesión</button></p></div>';
-      document.querySelector('#edit-perfil').addEventListener('submit', function (e) { e.preventDefault(); var f = document.querySelector('#foto').files[0]; function fin() { document.querySelector('#perfil-status').className = 'form-status is-success'; document.querySelector('#perfil-status').textContent = 'Datos actualizados.'; } if (f) { var rd = new FileReader(); rd.onload = function () { NF.autenticacion.actualizarPerfil({ nombre: document.querySelector('#nombre').value, apellido: document.querySelector('#apellido').value, correo: document.querySelector('#correo').value, foto: rd.result }); fin(); }; rd.readAsDataURL(f); } else { NF.autenticacion.actualizarPerfil({ nombre: document.querySelector('#nombre').value, apellido: document.querySelector('#apellido').value, correo: document.querySelector('#correo').value }); fin(); } });
-      document.querySelector('#logout').addEventListener('click', function () { NF.autenticacion.cerrarSesion(); location.href = 'index.html'; });
-    });
-  </script>
+  <script src="../js/perfil-inline.js" defer></script>
 </body>
 </html>

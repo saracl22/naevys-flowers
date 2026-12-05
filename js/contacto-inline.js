@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded', function () { NF.contacto.iniciar('#contact-form', '#form-status'); });

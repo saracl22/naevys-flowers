@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 $pageTitle = 'Comentarios y reseñas';
 $user = current_user();
@@ -8,7 +8,7 @@ $featured = db()->query("SELECT r.*, u.nombre, u.apellido, u.foto_perfil, p.nomb
         FROM reseñas r JOIN usuarios u ON u.id_usuario = r.id_usuario JOIN productos p ON p.id_producto = r.id_producto
         WHERE r.estado_moderacion = 'publicada' ORDER BY r.calificacion DESC, r.fecha DESC LIMIT 12")->fetch_all(MYSQLI_ASSOC);
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="section reviews-page">
   <div class="container">
@@ -40,4 +40,4 @@ require __DIR__ . '/includes/header.php';
     <p class="form-note"><small>Para calificar un producto con 1-5 estrellas y comentar, <a href="catalogo.php">elige un producto</a><?= $user ? '' : ' e <a href="login.php">inicia sesión</a>' ?>.</small></p>
   </div>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

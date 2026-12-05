@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 require_login('login.php');
 $user = current_user();
@@ -30,7 +30,7 @@ foreach ($pedidos as $p) {
     $seguimientos[$pid] = $s->get_result()->fetch_all(MYSQLI_ASSOC);
 }
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="section">
   <div class="container">
@@ -88,4 +88,4 @@ require __DIR__ . '/includes/header.php';
     <?php endforeach; ?>
   </div>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/../includes/auth.php';
 
 $pageTitle = 'Catálogo';
 
@@ -54,7 +54,7 @@ if ($types !== '') {
 $stmt->execute();
 $productos = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="section catalog">
   <div class="container">
@@ -103,9 +103,9 @@ require __DIR__ . '/includes/header.php';
       <p class="empty">No encontramos productos relacionados con tu búsqueda.</p>
     <?php else: ?>
       <div class="products-grid">
-        <?php foreach ($productos as $product): include __DIR__ . '/includes/producto-card.php'; endforeach; ?>
+        <?php foreach ($productos as $product): include __DIR__ . '/../includes/producto-card.php'; endforeach; ?>
       </div>
     <?php endif; ?>
   </div>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

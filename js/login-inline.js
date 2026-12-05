@@ -1,0 +1,2 @@
+document.querySelector('#login-form').addEventListener('submit', function (e) { e.preventDefault(); var r = NF.autenticacion.login(document.querySelector('#correo').value, document.querySelector('#contraseña').value); var st = document.querySelector('#login-status'); if (r.ok) { location.href = 'perfil.html'; } else { st.className = 'form-status is-error'; st.textContent = r.error; } });
+  

@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: text/html; charset=UTF-8');
-require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/../config/config.php';
 
 function row(string $k, string $v, bool $ok = true): void {
     echo '<tr><td>' . htmlspecialchars($k, ENT_QUOTES, 'UTF-8') . '</td><td>' . ($ok ? '✅' : '❌') . ' ' . htmlspecialchars($v, ENT_QUOTES, 'UTF-8') . '</td></tr>';
