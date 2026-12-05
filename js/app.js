@@ -51,7 +51,7 @@ NF.app = (function () {
         <li><a class="nav-link" href="${url('HTML/catalogo.html')}">Catálogo</a></li>
         <li><a class="nav-link" href="${url('index.html#galeria')}">Galería</a></li>
         <li><a class="nav-link" href="${url('HTML/resenas.html')}">Comentarios y reseñas</a></li>
-        <li><a class="nav-link" href="${url('HTML/contacto.html')}">Contacto</a></li><li><a class="nav-link" href="${url('HTML/login.html')}">Login</a></li>
+        <li><a class="nav-link" href="${url('HTML/contacto.html')}">Contacto</a></li>
       </ul>
       <div class="nav-actions">
         <a class="icon-btn" href="${url('HTML/catalogo.html')}" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -123,6 +123,42 @@ NF.app = (function () {
     document.addEventListener('click', function (e) { const b = e.target.closest('[data-theme-toggle]'); if (b) NF.tema.alternar(); });
   }
 
+
+  function iniciarScrollSpy() {
+    var links = Array.from(document.querySelectorAll('.nav-link'));
+    if (!links.length) return;
+    function clearActive() { links.forEach(function (a) { a.classList.remove('is-active'); a.removeAttribute('aria-current'); }); }
+    function mark(pred) { clearActive(); links.forEach(function (a) { if (pred(a)) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); } }); }
+
+    var pagina = document.body.getAttribute('data-page') || '';
+    var pageMap = {
+      'catalogo': 'catalogo.html', 'contacto': 'contacto.html', 'resenas': 'resenas.html',
+      'perfil': 'perfil.html', 'carrito': 'carrito.html', 'favoritos': 'carrito.html', 'checkout': 'carrito.html',
+      'login': 'login.html', 'registro': 'registro.html', 'pedidos': 'pedidos.html', 'admin': 'admin.html',
+      'producto': 'catalogo.html', 'confirmacion': 'carrito.html'
+    };
+    if (pagina && pageMap[pagina]) {
+      var target = pageMap[pagina];
+      mark(function (a) { return (a.getAttribute('href') || '').split('#')[0].endsWith(target); });
+    } else {
+      mark(function (a) { return (a.getAttribute('href') || '').endsWith('index.html'); });
+    }
+
+    var secciones = Array.from(document.querySelectorAll('section[id]'));
+    if (!('IntersectionObserver' in window) || !secciones.length) return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        var hash = '#' + id;
+        if (id === 'inicio' || id === 'hero') { mark(function (a) { return (a.getAttribute('href') || '').endsWith('index.html'); }); return; }
+        mark(function (a) { return (a.getAttribute('href') || '').endsWith(hash); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    secciones.forEach(function (s) { obs.observe(s); });
+    var header = document.querySelector('header[id]');
+    if (header) obs.observe(header);
+  }
   function iniciarModal() {
     const modal = document.querySelector('#modal');
     if (!modal) return;
@@ -250,6 +286,7 @@ NF.app = (function () {
   function init() {
     montarChrome();
     iniciarMenu();
+    iniciarScrollSpy();
     iniciarTema();
     iniciarModal();
     NF.carrito.actualizarContador();
