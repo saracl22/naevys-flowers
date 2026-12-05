@@ -4,10 +4,10 @@ NF.CATEGORIAS = [
   { id: 'ramos-de-flores', nombre: 'Ramos de flores' },
   { id: 'arreglos-florales', nombre: 'Arreglos florales' },
   { id: 'peluches-y-chocolates', nombre: 'Peluches y chocolates' },
-  { id: 'cumpleanos', nombre: 'Cumpleaños' },
-  { id: 'funebres', nombre: 'Fúnebres' },
-  { id: 'bodas', nombre: 'Bodas' },
-  { id: 'quince-anos', nombre: 'Quince años' },
+  { id: 'cumpleanos', nombre: 'Cumpleaños', imagen: 'img/productos/cumpleanos.jpg' },
+  { id: 'funebres', nombre: 'Fúnebres', imagen: 'img/productos/funebres.jpg' },
+  { id: 'bodas', nombre: 'Bodas', imagen: 'img/productos/bodas.jpg' },
+  { id: 'quince-anos', nombre: 'Quince años', imagen: 'img/productos/quince-anos.jpg' },
   { id: 'regalos-personalizados', nombre: 'Regalos personalizados' }
 ];
 
@@ -22,7 +22,21 @@ NF.PRODUCTOS_SEED = (function () {
     11:'peluches-y-chocolates', 12:'peluches-y-chocolates',
     13:'regalos-personalizados', 14:'regalos-personalizados'
   };
-  return fotos.map(function (n, i) {
+  var extra = [{
+    id: 'prod-personalizado-todas',
+    nombre: 'Arreglo original 5',
+    descripcion: 'Arreglo original de Naevy\'s Flowers. Registro de demostración; datos editables. (No verificado visualmente.)',
+    precio: 14000,
+    imagen: base + 'producto-05.jpeg',
+    categoria: 'regalos-personalizados',
+    categorias: ['regalos-personalizados', 'bodas', 'cumpleanos', 'quince-anos'],
+    apareceEnTodas: true, excluirCategorias: ['funebres'],
+    stock: 10,
+    disponible: true,
+    calificacion: 5,
+    demo: true
+  }];
+  var _list = fotos.map(function (n, i) {
     return {
       id: 'prod-' + n,
       nombre: 'Arreglo original ' + n,
@@ -35,6 +49,13 @@ NF.PRODUCTOS_SEED = (function () {
       demo: true
     };
   });
+  var extra4 = [
+    { id: 'prod-cumpleanos-especial', nombre: 'Arreglo Cumpleaños Especial', descripcion: 'Hermoso arreglo floral diseñado para celebrar cumpleaños y sorprender a esa persona especial con flores frescas y una presentación delicada.', precio: 25.00, imagen: base + 'cumpleanos.jpg', categoria: 'cumpleanos', stock: 10, disponible: true, calificacion: 5, demo: true },
+    { id: 'prod-funebre-condolencias', nombre: 'Arreglo Floral de Condolencias', descripcion: 'Arreglo floral elaborado para expresar condolencias, respeto y acompañamiento en momentos difíciles.', precio: 35.00, imagen: base + 'funebres.jpg', categoria: 'funebres', stock: 10, disponible: true, calificacion: 5, demo: true },
+    { id: 'prod-boda-nupcial', nombre: 'Bouquet Nupcial Elegante', descripcion: 'Elegante bouquet floral diseñado para complementar momentos especiales y celebraciones matrimoniales.', precio: 45.00, imagen: base + 'bodas.jpg', categoria: 'bodas', stock: 10, disponible: true, calificacion: 5, demo: true },
+    { id: 'prod-quinceanera', nombre: 'Arreglo Quinceañera', descripcion: 'Arreglo floral especial para celebrar los quince años, con una presentación delicada, juvenil y elegante.', precio: 30.00, imagen: base + 'quince-anos.jpg', categoria: 'quince-anos', stock: 10, disponible: true, calificacion: 5, demo: true }
+  ];
+  return _list.concat(extra).concat(extra4);
 })();
 
 NF.productos = (function () {
@@ -57,9 +78,10 @@ NF.productos = (function () {
 
   function existe(id) { return obtener(id) !== null; }
 
+  function imagenCategoria(id) { const c = NF.CATEGORIAS.find(function (c) { return c.id === id; }); return c ? (c.imagen || null) : null; }
   function nombreCategoria(id) { const c = NF.CATEGORIAS.find(function (c) { return c.id === id; }); return c ? c.nombre : id; }
 
   function esDisponible(p) { return p.disponible !== false && (typeof p.stock !== 'number' || p.stock > 0); }
 
-  return { todos, guardar, obtener, agregar, actualizar, eliminar, existe, nombreCategoria, esDisponible };
+  return { todos, guardar, obtener, agregar, actualizar, eliminar, existe, nombreCategoria, imagenCategoria, esDisponible };
 })();

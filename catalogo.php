@@ -27,10 +27,13 @@ if ($categoria > 0) {
 }
 
 $orderSql = match ($orden) {
+    'barato' => 'p.precio ASC',
+    'menor-mayor' => 'p.precio ASC',
+    'mayor-menor' => 'p.precio DESC',
     'caro' => 'p.precio DESC',
     'intermedio' => 'ABS(p.precio - (SELECT AVG(precio) FROM productos)) ASC',
     'nombre' => 'p.nombre ASC',
-    default => 'p.precio ASC',
+    default => 'p.precio DESC',
 };
 
 $ratingJoin = 'LEFT JOIN (SELECT id_producto, AVG(calificacion) AS calificacion_promedio, COUNT(*) AS total_resenas FROM reseñas WHERE estado_moderacion = \'publicada\' GROUP BY id_producto) r ON r.id_producto = p.id_producto';

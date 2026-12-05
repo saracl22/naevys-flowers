@@ -16,7 +16,7 @@ NF.app = (function () {
     });
   }
 
-  function money(n) { return '$' + (Number(n) || 0).toLocaleString('es-CO', { minimumFractionDigits: 0 }); }
+  function money(n) { return (Number(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 
   function base() { return document.body.getAttribute('data-base') || ''; }
 
@@ -172,9 +172,18 @@ NF.app = (function () {
 
   function stars(n, clase) { let s = ''; for (let i = 1; i <= 5; i++) s += `<span class="star ${i <= n ? 'on' : ''}">★</span>`; return s; }
 
+  function matchCat(p, cat) {
+    if (cat && Array.isArray(p.excluirCategorias) && p.excluirCategorias.indexOf(cat) >= 0) return false;
+    if (!cat) return true;
+    if (p.apareceEnTodas) return true;
+    if (p.categoria === cat) return true;
+    if (Array.isArray(p.categorias) && p.categorias.indexOf(cat) >= 0) return true;
+    return false;
+  }
+
   function renderProductoCard(p) {
     const fav = NF.favoritos.contiene(p.id);
-    const cal = NF.calificaciones.obtener(p.id);
+    const cal = (p.calificacion != null) ? p.calificacion : NF.calificaciones.obtener(p.id);
     const disp = NF.productos.esDisponible(p);
     return `
 <article class="product-card" data-id="${esc(p.id)}" data-category="${esc(p.categoria)}">
@@ -226,13 +235,17 @@ NF.app = (function () {
     function render() {
       const q = (buscador ? buscador.value : '').trim().toLowerCase();
       const cat = filtroCat ? filtroCat.value : '';
-      const orden = ordenSel ? ordenSel.value : '';
+      const orden = ordenSel ? ordenSel.value : 'mayor-menor';
       let lista = NF.productos.todos();
       if (q) lista = lista.filter(function (p) { return (p.nombre + ' ' + p.descripcion + ' ' + NF.productos.nombreCategoria(p.categoria)).toLowerCase().includes(q); });
-      if (cat) lista = lista.filter(function (p) { return p.categoria === cat; });
+      if (cat) lista = lista.filter(function (p) { return matchCat(p, cat); });
       lista = ordenar(lista, orden);
       grid.innerHTML = lista.map(renderProductoCard).join('');
-      if (msg) msg.hidden = lista.length !== 0;
+      if (!lista.length) {
+        var catImg = (cat && NF.productos.imagenCategoria) ? NF.productos.imagenCategoria(cat) : null;
+        grid.innerHTML = catImg ? ('<article class="product-card cat-card"><div class="product-media"><img src="' + NF.app.url(catImg) + '" alt="' + NF.productos.nombreCategoria(cat) + '"></div><div class="product-body"><span class="product-tag">' + NF.productos.nombreCategoria(cat) + '</span><h3 class="product-name">' + NF.productos.nombreCategoria(cat) + '</h3><p class="product-desc">Arreglos florales de la categoría ' + NF.productos.nombreCategoria(cat) + '.</p></div></article>') : '';
+      }
+      if (msg) { msg.hidden = true; msg.textContent = ''; }
       wireProductButtons();
     }
 
