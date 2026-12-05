@@ -232,3 +232,10 @@ html[data-theme="dark"] .section-subtitle a, html[data-theme="dark"] .footer-nav
 
 .header-end{display:inline-flex;align-items:center;gap:.8rem;margin-left:auto;}
 .nav-actions{margin-right:.4rem;}
+
+.site-header .nav{flex-wrap:nowrap;align-items:center;}
+.site-header .nav-list{flex-wrap:nowrap;white-space:nowrap;}
+.site-header .nav-actions{flex-wrap:nowrap;}
+.site-header .header-end{flex-wrap:nowrap;}
+.site-header .nav-list a{white-space:nowrap;}
+@media (min-width:821px){.site-header .nav{flex-wrap:nowrap;justify-content:flex-end;gap:1rem;}.site-header .header-inner{flex-wrap:nowrap;}}

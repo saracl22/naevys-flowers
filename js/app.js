@@ -40,7 +40,7 @@ NF.app = (function () {
 <header class="site-header" id="inicio">
   <div class="container header-inner">
     <a class="brand" href="${url('index.html')}" aria-label="Naevy's Flowers - Inicio">
-      <img class="brand-logo" src="${url('img/logo.png')}" alt="Logotipo de Naevy's Flowers">
+      <span class="logo-circulo" aria-hidden="false"><img src="${url('img/logo.png')}" alt="Símbolo de Naevy Flowers"></span>
       <span class="brand-name">Naevy's Flowers</span>
     </a>
     <button class="nav-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="nav-menu"><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span></button>
@@ -51,7 +51,7 @@ NF.app = (function () {
         <li><a class="nav-link" href="${url('HTML/catalogo.html')}">Catálogo</a></li>
         <li><a class="nav-link" href="${url('index.html#galeria')}">Galería</a></li>
         <li><a class="nav-link" href="${url('HTML/resenas.html')}">Comentarios y reseñas</a></li>
-        <li><a class="nav-link" href="${url('HTML/contacto.html')}">Contacto</a></li>
+        <li><a class="nav-link" href="${url('HTML/contacto.html')}">Contacto</a></li><li><a class="nav-link" href="${url('HTML/login.html')}">Login</a></li>
       </ul>
       <div class="nav-actions">
         <a class="icon-btn" href="${url('HTML/catalogo.html')}" aria-label="Buscar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -59,7 +59,7 @@ NF.app = (function () {
         <a class="icon-btn cart-btn" href="${url('HTML/carrito.html')}" aria-label="Carrito de compras"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="cart-count" data-cart-count>0</span></a>
       </div>
       <div class="header-end">
-        <a class="icon-btn profile-link" href="${url(u ? 'perfil.html' : 'login.html')}" aria-label="Mi cuenta" title="Mi cuenta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+        <a class="icon-btn profile-link" href="${url(u ? 'HTML/perfil.html' : 'HTML/login.html')}" aria-label="Mi cuenta" title="Mi cuenta"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
         ${u ? `<span class="user-name">${u.foto ? `<img class="user-avatar" src="${esc(u.foto)}" alt="">` : ''}${esc(u.nombre)}</span>` : ''}
         <a class="btn btn-primary nav-cta" href="${url('HTML/catalogo.html')}">Realizar pedido</a>
       </div>
