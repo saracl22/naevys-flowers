@@ -92,9 +92,9 @@ NF.app = (function () {
       <li><a class="social-link" data-red="instagram" href="${CONFIG_INSTAGRAM}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">${SVG_INSTAGRAM}</a></li>
     </ul></div>
     <div class="footer-info"><h4 class="footer-title">Información</h4><ul>
-      <li><strong>Horarios:</strong> <span data-config="horarios">(horarios pendientes)</span></li>
-      <li><strong>Contacto:</strong> <span data-config="telefono">(teléfono pendiente)</span> · <span data-config="correo">(correo pendiente)</span></li>
-      <li><strong>Ubicación:</strong> <span data-config="ubicacion">(ubicación pendiente)</span></li></ul></div>
+      <li><strong>Horarios:</strong> <span data-config="horarios">(8:00am a 4:30pm)</span></li>
+      <li><strong>Contacto:</strong> <span data-config="telefono">(1234-5678)</span> · <span data-config="correo">(correo pendiente)</span></li>
+      <li><strong>Ubicación:</strong> <span data-config="ubicacion">(Chalatenango)</span></li></ul></div>
   </div>
   <div class="container footer-bottom"><p>&copy; 2026 Naevy Flowers. Todos los derechos reservados</p></div>
 </footer>`;
